@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sfb_plan_line_view_list" model="ir.ui.view">
+        <field name="name">sfb.plan.line.list</field>
+        <field name="model">sfb.plan.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="version_id"/>
+                <field name="period_start"/>
+                <field name="company_id"/>
+                <field name="branch_id"/>
+                <field name="sales_team_id"/>
+                <field name="salesperson_id"/>
+                <field name="partner_id"/>
+                <field name="product_categ_id"/>
+                <field name="product_id"/>
+                <field name="final_forecast_amount"/>
+                <field name="budget_amount"/>
+                <field name="actual_amount"/>
+                <field name="variance_to_budget_amount"/>
+                <field name="variance_to_forecast_amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sfb_plan_line_view_search" model="ir.ui.view">
+        <field name="name">sfb.plan.line.search</field>
+        <field name="model">sfb.plan.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="version_id"/>
+                <field name="salesperson_id"/>
+                <field name="sales_team_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Period" context="{'group_by':'period_start'}"/>
+                    <filter string="Salesperson" context="{'group_by':'salesperson_id'}"/>
+                    <filter string="Team" context="{'group_by':'sales_team_id'}"/>
+                    <filter string="Branch" context="{'group_by':'branch_id'}"/>
+                    <filter string="Customer" context="{'group_by':'partner_id'}"/>
+                    <filter string="Product Category" context="{'group_by':'product_categ_id'}"/>
+                    <filter string="Product" context="{'group_by':'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sfb_plan_line_view_pivot" model="ir.ui.view">
+        <field name="name">sfb.plan.line.pivot</field>
+        <field name="model">sfb.plan.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Forecast vs Budget vs Actual">
+                <field name="period_start" type="row"/>
+                <field name="sales_team_id" type="col"/>
+                <field name="final_forecast_amount" type="measure"/>
+                <field name="budget_amount" type="measure"/>
+                <field name="actual_amount" type="measure"/>
+                <field name="variance_to_budget_amount" type="measure"/>
+                <field name="variance_to_forecast_amount" type="measure"/>
+                <field name="forecast_attainment_pct" type="measure"/>
+                <field name="budget_attainment_pct" type="measure"/>
+                <field name="mape" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sfb_plan_line_view_graph" model="ir.ui.view">
+        <field name="name">sfb.plan.line.graph</field>
+        <field name="model">sfb.plan.line</field>
+        <field name="arch" type="xml">
+            <graph string="Forecast/Budget/Actual" type="bar">
+                <field name="period_start"/>
+                <field name="final_forecast_amount" type="measure"/>
+                <field name="budget_amount" type="measure"/>
+                <field name="actual_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sfb_plan_line_action" model="ir.actions.act_window">
+        <field name="name">Plan Lines</field>
+        <field name="res_model">sfb.plan.line</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+</odoo>

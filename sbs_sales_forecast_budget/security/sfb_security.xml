@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="group_sfb_user" model="res.groups">
+        <field name="name">Forecast User</field>
+        <field name="category_id" ref="base.module_category_sales_management"/>
+    </record>
+    <record id="group_sfb_manager" model="res.groups">
+        <field name="name">Forecast Manager</field>
+        <field name="category_id" ref="base.module_category_sales_management"/>
+        <field name="implied_ids" eval="[(4, ref('group_sfb_user'))]"/>
+    </record>
+    <record id="group_sfb_director" model="res.groups">
+        <field name="name">Forecast Director</field>
+        <field name="category_id" ref="base.module_category_sales_management"/>
+        <field name="implied_ids" eval="[(4, ref('group_sfb_manager'))]"/>
+    </record>
+    <record id="group_sfb_finance" model="res.groups">
+        <field name="name">Forecast Finance Reviewer</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('group_sfb_user'))]"/>
+    </record>
+    <record id="group_sfb_admin" model="res.groups">
+        <field name="name">Forecast Administrator</field>
+        <field name="category_id" ref="base.module_category_administration"/>
+        <field name="implied_ids" eval="[(4, ref('group_sfb_director')), (4, ref('group_sfb_finance'))]"/>
+    </record>
+
+    <record id="sfb_cycle_company_rule" model="ir.rule">
+        <field name="name">SFB Cycle multi-company</field>
+        <field name="model_id" ref="model_sfb_cycle"/>
+        <field name="groups" eval="[(4, ref('group_sfb_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sfb_version_company_rule" model="ir.rule">
+        <field name="name">SFB Version multi-company</field>
+        <field name="model_id" ref="model_sfb_version"/>
+        <field name="groups" eval="[(4, ref('group_sfb_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sfb_line_company_rule" model="ir.rule">
+        <field name="name">SFB Plan line multi-company</field>
+        <field name="model_id" ref="model_sfb_plan_line"/>
+        <field name="groups" eval="[(4, ref('group_sfb_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sfb_quota_company_rule" model="ir.rule">
+        <field name="name">SFB Quota line multi-company</field>
+        <field name="model_id" ref="model_sfb_quota_line"/>
+        <field name="groups" eval="[(4, ref('group_sfb_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sfb_adjust_log_company_rule" model="ir.rule">
+        <field name="name">SFB Adjustment log multi-company</field>
+        <field name="model_id" ref="model_sfb_adjustment_log"/>
+        <field name="groups" eval="[(4, ref('group_sfb_manager'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sfb_snapshot_company_rule" model="ir.rule">
+        <field name="name">SFB Snapshot multi-company</field>
+        <field name="model_id" ref="model_sfb_snapshot"/>
+        <field name="groups" eval="[(4, ref('group_sfb_manager'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sfb_approval_history_company_rule" model="ir.rule">
+        <field name="name">SFB Approval history multi-company</field>
+        <field name="model_id" ref="model_sfb_approval_history"/>
+        <field name="groups" eval="[(4, ref('group_sfb_user'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

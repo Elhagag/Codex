@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sfb_version_view_list" model="ir.ui.view">
+        <field name="name">sfb.version.list</field>
+        <field name="model">sfb.version</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="cycle_id"/>
+                <field name="company_id"/>
+                <field name="scenario_type"/>
+                <field name="owner_id"/>
+                <field name="state"/>
+                <field name="total_forecast_amount"/>
+                <field name="total_budget_amount"/>
+                <field name="total_actual_amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sfb_version_view_form" model="ir.ui.view">
+        <field name="name">sfb.version.form</field>
+        <field name="model">sfb.version</field>
+        <field name="arch" type="xml">
+            <form string="Forecast Version">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'working'" class="btn-primary"/>
+                    <button name="action_mark_under_review" type="object" string="Mark Under Review" invisible="state != 'submitted'"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state not in ('under_review','submitted')"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state not in ('submitted','under_review')"/>
+                    <button name="action_lock" type="object" string="Lock" invisible="state != 'approved'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state not in ('locked','approved','rejected')"/>
+                    <button name="action_generate_from_crm" type="object" string="Generate CRM Forecast" invisible="state not in ('working','reopened')"/>
+                    <button name="action_compute_actuals" type="object" string="Compute Actuals"/>
+                    <button name="%(action_sfb_adjustment_wizard)d" type="action" string="Bulk Adjustment"/>
+                    <button name="action_create_snapshot" type="object" string="Snapshot"/>
+                    <field name="state" widget="statusbar" statusbar_visible="working,submitted,under_review,approved,rejected,locked"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="cycle_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="branch_id"/>
+                            <field name="owner_id"/>
+                        </group>
+                        <group>
+                            <field name="scenario_type"/>
+                            <field name="parent_version_id"/>
+                            <field name="prior_version_id"/>
+                            <field name="submission_date" readonly="1"/>
+                            <field name="approval_date" readonly="1"/>
+                            <field name="is_locked"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="total_forecast_amount" readonly="1"/>
+                        <field name="total_budget_amount" readonly="1"/>
+                        <field name="total_actual_amount" readonly="1"/>
+                        <field name="adjustment_pct" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Plan Lines">
+                            <field name="line_ids" context="{'default_company_id': company_id}">
+                                <list editable="bottom">
+                                    <field name="period_start"/>
+                                    <field name="period_end"/>
+                                    <field name="sales_team_id"/>
+                                    <field name="salesperson_id"/>
+                                    <field name="partner_id"/>
+                                    <field name="product_categ_id"/>
+                                    <field name="product_id"/>
+                                    <field name="system_amount"/>
+                                    <field name="manual_amount"/>
+                                    <field name="final_forecast_amount" readonly="1"/>
+                                    <field name="budget_amount"/>
+                                    <field name="actual_amount" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Quota Lines"><field name="quota_line_ids"/></page>
+                        <page string="Approvals"><field name="approval_history_ids" readonly="1"/></page>
+                        <page string="Notes"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sfb_version_search" model="ir.ui.view">
+        <field name="name">sfb.version.search</field>
+        <field name="model">sfb.version</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="cycle_id"/>
+                <filter name="filter_working" string="Working" domain="[('state','=','working')]"/>
+                <filter name="filter_submitted" string="Submitted" domain="[('state','=','submitted')]"/>
+                <filter name="filter_under_review" string="Under Review" domain="[('state','=','under_review')]"/>
+                <filter name="filter_approved" string="Approved" domain="[('state','=','approved')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Cycle" context="{'group_by':'cycle_id'}"/>
+                    <filter string="Scenario" context="{'group_by':'scenario_type'}"/>
+                    <filter string="Owner" context="{'group_by':'owner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sfb_version_action" model="ir.actions.act_window">
+        <field name="name">Forecast Versions</field>
+        <field name="res_model">sfb.version</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+</odoo>

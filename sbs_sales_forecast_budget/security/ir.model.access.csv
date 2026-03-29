@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sfb_cycle_user,sfb.cycle user,model_sfb_cycle,sbs_sales_forecast_budget.group_sfb_user,1,1,1,0
+access_sfb_cycle_manager,sfb.cycle manager,model_sfb_cycle,sbs_sales_forecast_budget.group_sfb_manager,1,1,1,1
+access_sfb_version_user,sfb.version user,model_sfb_version,sbs_sales_forecast_budget.group_sfb_user,1,1,1,0
+access_sfb_version_manager,sfb.version manager,model_sfb_version,sbs_sales_forecast_budget.group_sfb_manager,1,1,1,1
+access_sfb_plan_line_user,sfb.plan.line user,model_sfb_plan_line,sbs_sales_forecast_budget.group_sfb_user,1,1,1,0
+access_sfb_plan_line_manager,sfb.plan.line manager,model_sfb_plan_line,sbs_sales_forecast_budget.group_sfb_manager,1,1,1,1
+access_sfb_quota_line_user,sfb.quota.line user,model_sfb_quota_line,sbs_sales_forecast_budget.group_sfb_user,1,1,1,0
+access_sfb_quota_line_manager,sfb.quota.line manager,model_sfb_quota_line,sbs_sales_forecast_budget.group_sfb_manager,1,1,1,1
+access_sfb_reason_code_admin,sfb.reason.code admin,model_sfb_reason_code,sbs_sales_forecast_budget.group_sfb_admin,1,1,1,1
+access_sfb_approval_rule_admin,sfb.approval.rule admin,model_sfb_approval_rule,sbs_sales_forecast_budget.group_sfb_admin,1,1,1,1
+access_sfb_approval_history_user,sfb.approval.history user,model_sfb_approval_history,sbs_sales_forecast_budget.group_sfb_user,1,0,0,0
+access_sfb_adjust_log_manager,sfb.adjustment.log manager,model_sfb_adjustment_log,sbs_sales_forecast_budget.group_sfb_manager,1,0,0,0
+access_sfb_snapshot_manager,sfb.snapshot manager,model_sfb_snapshot,sbs_sales_forecast_budget.group_sfb_manager,1,0,0,0
+access_sfb_adjustment_wizard_user,sfb.adjustment.wizard user,model_sfb_adjustment_wizard,sbs_sales_forecast_budget.group_sfb_user,1,1,1,1
