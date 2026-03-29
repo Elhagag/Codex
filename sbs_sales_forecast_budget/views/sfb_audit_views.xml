@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sfb_adjustment_log_list" model="ir.ui.view">
+        <field name="name">sfb.adjustment.log.list</field>
+        <field name="model">sfb.adjustment.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date"/>
+                <field name="version_id"/>
+                <field name="line_id"/>
+                <field name="user_id"/>
+                <field name="reason_code_id"/>
+                <field name="old_manual_amount"/>
+                <field name="new_manual_amount"/>
+                <field name="comment"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sfb_approval_history_list" model="ir.ui.view">
+        <field name="name">sfb.approval.history.list</field>
+        <field name="model">sfb.approval.history</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="action_date"/>
+                <field name="version_id"/>
+                <field name="user_id"/>
+                <field name="role"/>
+                <field name="action"/>
+                <field name="note"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sfb_snapshot_list" model="ir.ui.view">
+        <field name="name">sfb.snapshot.list</field>
+        <field name="model">sfb.snapshot</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="version_id"/>
+                <field name="create_date"/>
+                <field name="create_uid"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sfb_adjustment_log_action" model="ir.actions.act_window">
+        <field name="name">Adjustment Logs</field>
+        <field name="res_model">sfb.adjustment.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="sfb_approval_history_action" model="ir.actions.act_window">
+        <field name="name">Approval History</field>
+        <field name="res_model">sfb.approval.history</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="sfb_snapshot_action" model="ir.actions.act_window">
+        <field name="name">Snapshots</field>
+        <field name="res_model">sfb.snapshot</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

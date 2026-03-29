@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="sfb_root_menu" name="Sales Forecast &amp; Budget" sequence="20" groups="sbs_sales_forecast_budget.group_sfb_user"/>
+
+    <menuitem id="sfb_menu_planner" name="Planner Workspace" parent="sfb_root_menu" sequence="10"/>
+    <menuitem id="sfb_menu_reviewer" name="Reviewer Workspace" parent="sfb_root_menu" sequence="20"/>
+    <menuitem id="sfb_menu_executive" name="Executive Workspace" parent="sfb_root_menu" sequence="30"/>
+    <menuitem id="sfb_menu_audit" name="Audit Workspace" parent="sfb_root_menu" sequence="40"/>
+    <menuitem id="sfb_menu_config" name="Configuration" parent="sfb_root_menu" sequence="50" groups="sbs_sales_forecast_budget.group_sfb_admin"/>
+
+    <menuitem id="sfb_menu_cycles" name="Planning Cycles" parent="sfb_menu_planner" action="sfb_cycle_action" sequence="10"/>
+    <menuitem id="sfb_menu_versions" name="Forecast Versions" parent="sfb_menu_planner" action="sfb_version_action" sequence="20"/>
+    <menuitem id="sfb_menu_plan_lines" name="Plan Lines" parent="sfb_menu_planner" action="sfb_plan_line_action" sequence="30"/>
+    <menuitem id="sfb_menu_quota_lines" name="Quota Lines" parent="sfb_menu_planner" action="sfb_quota_line_action" sequence="40"/>
+
+    <menuitem id="sfb_menu_reviewer_versions" name="Submitted Versions" parent="sfb_menu_reviewer" action="sfb_reviewer_workspace_action" sequence="10"/>
+    <menuitem id="sfb_menu_exec_kpis" name="Consolidated KPI" parent="sfb_menu_executive" action="sfb_exec_workspace_action" sequence="10"/>
+
+    <menuitem id="sfb_menu_adjustments" name="Overrides Log" parent="sfb_menu_audit" action="sfb_adjustment_log_action" sequence="10"/>
+    <menuitem id="sfb_menu_approvals" name="Approval History" parent="sfb_menu_audit" action="sfb_approval_history_action" sequence="20"/>
+    <menuitem id="sfb_menu_snapshots" name="Snapshots" parent="sfb_menu_audit" action="sfb_snapshot_action" sequence="30"/>
+
+    <menuitem id="sfb_menu_reason_codes" name="Reason Codes" parent="sfb_menu_config" action="sfb_reason_code_action" sequence="10"/>
+    <menuitem id="sfb_menu_approval_rules" name="Approval Rules" parent="sfb_menu_config" action="sfb_approval_rule_action" sequence="20"/>
+</odoo>

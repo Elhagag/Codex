@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="sfb_reason_override_competition" model="sfb.reason.code">
+        <field name="name">Competitive Pressure</field>
+        <field name="code">COMP</field>
+        <field name="major_override">True</field>
+    </record>
+    <record id="sfb_reason_override_supply" model="sfb.reason.code">
+        <field name="name">Supply Constraint</field>
+        <field name="code">SUPPLY</field>
+    </record>
+    <record id="sfb_reason_override_macro" model="sfb.reason.code">
+        <field name="name">Macro-economic Shift</field>
+        <field name="code">MACRO</field>
+        <field name="major_override">True</field>
+    </record>
+</odoo>
